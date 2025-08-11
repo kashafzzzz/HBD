@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Surprise — Happy Birthday</title>
+<style>
+  :root{
+    --red-1: #c62828;
+    --red-2: #ff2d55;
+    --accent: #ffd54f;
+    --card: rgba(255,255,255,0.06);
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial, sans-serif;background:linear-gradient(180deg,var(--red-1) 0%, #b71c1c 50%, #8b0000 100%);overflow:hidden;color:#111}
+  /* subtle bokeh lights */
+  .lights{
+    position:fixed;inset:0;z-index:0;pointer-events:none;background:
+      radial-gradient(circle at 10% 20%, rgba(255,226,102,0.12) 0 8%, transparent 18%),
+      radial-gradient(circle at 80% 30%, rgba(255,182,193,0.08) 0 10%, transparent 22%),
+      radial-gradient(circle at 50% 80%, rgba(255,234,167,0.06) 0 12%, transparent 26%);
+    filter: blur(14px);
+  }
+
+  /* love-you repeated background cluster */
+  .love-bg{
+    position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+    display:flex;flex-wrap:wrap;align-content:flex-start;padding:40px;gap:10px;
+  }
+  .love-bg .luv{
+    font-size:10px;
+    color:rgba(0,0,0,0.06); /* light opacity black */
+    transform-origin:center;
+    user-select:none;
+    white-space:nowrap;
+    letter-spacing:0.8px;
+  }
+
+  /* hearts floating */
+  .hearts{position:fixed;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:5;overflow:hidden}
+  .heart{position:absolute;width:22px;height:22px;background:transparent;transform:translate(-50%,-50%) scale(1);animation:floatUp linear infinite}
+  .heart:before,.heart:after{content:'';position:absolute;width:12px;height:18px;border-radius:12px;background:#ff3b6b;top:0;left:6px}
+  .heart:after{left:0;transform:rotate(-45deg)} .heart:before{transform:rotate(45deg)}
+  @keyframes floatUp{
+    from{transform:translateY(110vh) scale(0.6);opacity:0}
+    10%{opacity:1}
+    to{transform:translateY(-10vh) scale(1.2);opacity:0}
+  }
+
+  /* confetti canvas */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:6}
+
+  /* center modal card */
+  .center{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:10}
+  .card{
+    background:var(--card);backdrop-filter:blur(6px);padding:22px;border-radius:16px;max-width:640px;width:92%;text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.04);
+  }
+  h1.modal-title{
+    margin:0;font-size:36px;letter-spacing: 2px;color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+  }
+  .highlight{
+    background:linear-gradient(90deg,#fff 0%, #ffd54f 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-weight:900;font-size:42px;padding:6px 12px;border-radius:8px;
+    box-shadow:0 8px 28px rgba(0,0,0,0.25);
+  }
+  p.lead{color:rgba(255,255,255,0.87);margin:10px 0 18px;font-size:16px}
+
+  /* cake style */
+  .cake{
+    margin:14px auto 6px;width:180px;height:120px;position:relative;
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .cake .layer{
+    width:160px;height:68px;background:#fff;border-radius:10px;position:relative;box-shadow:0 8px 30px rgba(0,0,0,0.18);
+    overflow:hidden;border:6px solid rgba(255,255,255,0.12)
+  }
+  .cake .icing{position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(90deg,#ff9ab0,#ffc3a6);border-bottom:4px solid rgba(0,0,0,0.04)}
+  .candles{position:absolute;top:-28px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+  .candle{width:8px;height:28px;background:#ffd54f;border-radius:3px;position:relative;display:inline-block}
+  .flame{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:12px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(180deg,#ffd54f,#ff8a65);box-shadow:0 8px 18px rgba(255,140,30,0.18);animation:flicker 0.9s infinite}
+  @keyframes flicker{
+    0%{transform:translateX(-50%) scaleY(1)}
+    50%{transform:translateX(-50%) scaleY(1.18)}
+    100%{transform:translateX(-50%) scaleY(1)}
+  }
+
+  /* small love text cluster overlay */
+  .love-overlay{position:fixed;left:8px;right:8px;bottom:18px;z-index:9;pointer-events:none;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-end;justify-content:center}
+  .love-overlay span{font-size:11px;color:rgba(0,0,0,0.06);transform-origin:center;white-space:nowrap}
+
+  .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  button{background:#fff;border:none;padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;border:1px so
